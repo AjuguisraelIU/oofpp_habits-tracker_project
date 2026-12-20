@@ -1,34 +1,29 @@
 # Habit Tracker
 
-A command-line habit tracker written in Python for the IU course
-*Object Oriented and Functional Programming with Python (DLBDSOOFPP01)*.
+A command line habit tracker project written in Python for course
+_Object Oriented and Functional Programming with Python (DLBDSOOFPP01)_.
 
-You define **daily** or **weekly** habits, check them off when you complete the
-task, and the app shows your streaks and which habits you struggled with last
-month. Habits are stored in a local SQLite database, so nothing is lost
-between sessions.
+Define **daily** or **weekly** habits, check them off when you complete the task, and it shows your streaks and which habits you struggled with last month. Habits are stored in a local SQLite database, so nothing is lost between sessions.
 
-| Part | File | Paradigm |
-|------|------|----------|
-| Habit and periodicity (domain model and rules) | `habit.py` | object-oriented |
-| Database access (all SQL) | `db.py` | object-oriented |
-| Analytics (streaks, filters, struggle report) | `analytics.py` | functional |
-| Interactive menu | `cli.py` | object-oriented |
-| 5 predefined habits with 4 weeks of data | `fixtures.py` | |
-| Program start | `main.py` | |
-| Unit tests (57) | `tests/` | pytest |
+## Project structure
+
+- **`habit.py`**: the habit and periodicity domain model and rules (object-oriented)
+- **`db.py`**: all database access and SQL (object-oriented)
+- **`analytics.py`**: streaks, filters and the struggle report (functional)
+- **`cli.py`**: the interactive menu (object-oriented)
+- **`fixtures.py`**: 5 predefined habits with 4 weeks of sample data
+- **`main.py`**: the program's entry point
+- **`tests/`**: 57 unit tests, written with pytest
 
 ---
 
 ## 1. Installation
 
-You need **Python 3.7 or newer**. Check this in a terminal:
+I used **Python 3.14**. Check your version in a terminal:
 
 ```
 python --version
 ```
-
-(On Windows, use `py` instead of `python` if `python` is not found.)
 
 Download the project and install the test tool:
 
@@ -38,14 +33,14 @@ cd oofpp_habits_project
 pip install -r requirements.txt
 ```
 
-Without git, click **Code → Download ZIP** on GitHub, unzip the folder, and
-open a terminal inside it. The app itself only uses Python's standard
+Without using git, click **Code → Download ZIP** on GitHub, unzip the folder, and open a terminal inside it.
+The app itself only uses Python's standard
 library; `requirements.txt` only installs `pytest` for the tests.
 
 ## 2. Starting the app
 
 ```
-python main.py --demo      # start with the 5 example habits (recommended first time)
+python main.py --demo      # start with the 5 example habits for a test demo
 python main.py             # start normally
 python main.py --db my.db  # use another database file
 python main.py --help      # show these options
@@ -89,7 +84,7 @@ Choose an option: 4
   5  Call parents           weekly        1       2  no
 ```
 
-*Current* is the streak that is still running, *Longest* is the best streak
+_Current_ is the streak that is still running, _Longest_ is the best streak
 ever, and the last column shows whether the habit is already done in the
 current day or week.
 
@@ -108,7 +103,7 @@ Created habit #6 Meditate (daily).
 
 ### Complete a task: check off a habit (option 2)
 
-Choose the habit by its **ID or name**. Press **Enter** to record it *now*, or
+Choose the habit by its **ID or name**. Press **Enter** to record it _now_, or
 type a past date (`YYYY-MM-DD` or `YYYY-MM-DD HH:MM`) if you forgot to check
 it off.
 
@@ -188,13 +183,13 @@ Deleted 'Meditate'.
 `python main.py --demo` (or menu option 10) loads five habits with 28 days of
 tracking data covering the last four complete weeks:
 
-| Habit | Periodicity | Example data | Longest streak |
-|-------|-------------|--------------|----------------|
-| Brush teeth | daily | every day | 28 days |
-| Read 20 pages | daily | 2 days missed | 10 days |
-| Drink 2L of water | daily | 6 days missed | 7 days |
-| Clean the flat | weekly | every week | 4 weeks |
-| Call parents | weekly | week 3 missed | 2 weeks |
+## Predefined habits
+
+- **Brush teeth** (daily): done every day, longest streak 28 days
+- **Read 20 pages** (daily): 2 days missed, longest streak 10 days
+- **Drink 2L of water** (daily): 6 days missed, longest streak 7 days
+- **Clean the flat** (weekly): done every week, longest streak 4 weeks
+- **Call parents** (weekly): week 3 missed, longest streak 2 weeks
 
 The unit tests use the same data with a fixed start date (Monday 2026-09-07)
 as their **test fixture**, so the expected results never change.
@@ -206,12 +201,12 @@ python -m pytest        # short summary: 57 passed
 python -m pytest -v     # one line per test
 ```
 
-| File | Tests |
-|------|-------|
-| `tests/test_habit.py` | periods, check-off rules, validation |
-| `tests/test_analytics.py` | all analytics functions on the 4-week fixture |
-| `tests/test_db.py` | SQLite storage (in-memory database), cascade delete, reopening a file |
-| `tests/test_cli.py` | the menu, driven with scripted input |
+## Tests
+
+- **`tests/test_habit.py`**: periods, check-off rules and validation
+- **`tests/test_analytics.py`**: every analytics function, run on the 4-week fixture
+- **`tests/test_db.py`**: SQLite storage with an in-memory database, cascade delete and reopening a file
+- **`tests/test_cli.py`**: the menu, driven with scripted input
 
 ## 6. How it works
 

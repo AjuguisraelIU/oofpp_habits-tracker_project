@@ -13,3 +13,5 @@ venv/
 # portfolio PDFs are submitted separately (ZIP phase folders)
 *.pdf
 docs/
+.env
+node_modules/
